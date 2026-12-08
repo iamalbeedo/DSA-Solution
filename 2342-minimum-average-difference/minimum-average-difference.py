@@ -1,21 +1,20 @@
+
 class Solution:
-    def minimumAverageDifference(self, nums: list[int]) -> int:
-        n = len(nums)
-        right_sum = sum(nums)
-        left_sum = 0
-        min_diff = float('inf')
-        best_index = 0
+    def minimumAverageDifference(self, nums: List[int]) -> int:
+
+        sumEnd, sumFront, res, diff, n = 0, 0, 0, 1e9, len(nums)
+        for num in nums:
+            sumEnd += num
 
         for i in range(n):
-            left_sum += nums[i]
-            right_sum -= nums[i]
+            sumFront += nums[i]
+            sumEnd -= nums[i]
 
-            left_avg = left_sum // (i + 1)
-            right_avg = 0 if i == n - 1 else right_sum // (n - 1 - i)
-            diff = abs(left_avg - right_avg)
+            avg1 = sumEnd//(n-1-i) if i != n-1 else 0
+            avg2 = sumFront//(i+1)
 
-            if diff < min_diff:
-                min_diff = diff
-                best_index = i
-
-        return best_index
+            if abs(avg1-avg2) < diff:
+                diff = abs(avg1-avg2)
+                res = i
+        
+        return res
